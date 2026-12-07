@@ -1,0 +1,101 @@
+{
+  "id": "report_redact",
+  "name": "报告脱敏",
+  "version": "1.3.0",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "description": "对当前案件已生成的报告生成脱敏副本，遮蔽手机号、邮箱、身份证号、域名等；原版保持不变，另存处理记录（仅含策略与计数，不保存被遮蔽的明文）。",
+  "capabilities": [
+    "case.read",
+    "audit.append",
+    "report.write"
+  ],
+  "settings": [
+    {
+      "id": "mask_char",
+      "label": "遮蔽字符",
+      "default": "*"
+    },
+    {
+      "id": "keep_head",
+      "label": "手机号/账号保留前几位",
+      "default": "3"
+    },
+    {
+      "id": "keep_tail",
+      "label": "手机号/账号保留后几位",
+      "default": "4"
+    }
+  ],
+  "actions": [
+    {
+      "id": "list_reports",
+      "label": "列出可脱敏的报告",
+      "agent": {
+        "description": "列出可脱敏的报告。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "preview",
+      "label": "预览脱敏命中（不落盘）",
+      "agent": {
+        "description": "预览脱敏命中（不落盘）。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "report"
+          ]
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "redact",
+      "label": "生成脱敏副本与处理记录",
+      "agent": {
+        "description": "生成脱敏副本与处理记录。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "report": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "report"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "history",
+      "label": "查看处理记录",
+      "agent": {
+        "description": "查看处理记录。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    }
+  ],
+  "min_host_version": "2.4.0"
+}

@@ -1,0 +1,94 @@
+[
+  {
+    "file": "annoyed.gif",
+    "sha256": "35000b871862c21b68ae0f6bf24364ab235ecebcadc332c0a50924a0c2a1a757"
+  },
+  {
+    "file": "carrying.gif",
+    "sha256": "cb277005672c0eeaaa52dc2c0fdf309a2696ab79a3e029387ec93a0c00689e71"
+  },
+  {
+    "file": "coffee.gif",
+    "sha256": "0ca798ad2617a1897b78f7c7af8b552f5af8d35c302680cb69c41585ef3032cb"
+  },
+  {
+    "file": "done.gif",
+    "sha256": "b241aa1e38cc171104c782747c62834deafde38de891168446873daca4627de2"
+  },
+  {
+    "file": "idle.gif",
+    "sha256": "a31f9de531772e0e417b86fc3816c343a90979a57e4e2a63f23e0d8b6a43575e"
+  },
+  {
+    "file": "poke.gif",
+    "sha256": "ab4af1b3c334398488f678580660631f6bd49a9222975ebcb8a765508dddca8c"
+  },
+  {
+    "file": "question.gif",
+    "sha256": "5c64e50e1a8aad0adcfb486862e71c765f0c9f79c917ffd16b9acac25c27972f"
+  },
+  {
+    "file": "read.gif",
+    "sha256": "3e7a289ec59369b206a5db7b5613f7b76bf4cd1e8f02025d118152caea5bdc1c"
+  },
+  {
+    "file": "seek-carrying.svg",
+    "sha256": "31fffd067944a06d0c18ec1da6c06b22dcf697d1902631d489ad8986351d1c0f"
+  },
+  {
+    "file": "seek-error.svg",
+    "sha256": "76b67a757e94b48b8750946f230f51e5ea51c026a0630ec01ad6745bb971cad3"
+  },
+  {
+    "file": "seek-idle-coffee.svg",
+    "sha256": "aa8bf6e2f68bf4d374e54b69fb51bb977b83c4967e5cde621d24e1024e8d7a02"
+  },
+  {
+    "file": "seek-idle-follow.svg",
+    "sha256": "a938b8488b8e76e17b803b00917fc89b9bd0e6239e4f6ec41c90e7d11295c2b1"
+  },
+  {
+    "file": "seek-idle-read.svg",
+    "sha256": "95089495ce0c87d685a82aee8762fdfe9daa7c72d8f72dd62f2ce07723ea6901"
+  },
+  {
+    "file": "seek-notification.svg",
+    "sha256": "dd92d55bedd39c0052b6a635a8fb7d7521c8d807ca14b4c401691c862a2905a3"
+  },
+  {
+    "file": "seek-sleeping.svg",
+    "sha256": "90de8ebe16b7e36cc410538a51f4084a90b7c07873e1ae36f8778b487f57de55"
+  },
+  {
+    "file": "seek-spouting.svg",
+    "sha256": "061cd2a3d052b30cbbd4588f4e1e5b165e1724feaff8f28be17cbcfcd5c43ae6"
+  },
+  {
+    "file": "seek-thinking.svg",
+    "sha256": "f65523318c51b5599e9777fa8eaafbceaa74277e89eedea929b3da53dfe5d039"
+  },
+  {
+    "file": "seek-working-typing.svg",
+    "sha256": "a28cb237f4e327c0aba4106ed3fb1e6952c325b65dbfacc617bfdc18bccdbbda"
+  },
+  {
+    "file": "seek-yawning.svg",
+    "sha256": "4b1fc5b0952f0a5c62328b695aa8a3df7af5c5c04619de9987c0bd348aa08690"
+  },
+  {
+    "file": "sleeping.gif",
+    "sha256": "19a8220f3061bcd9eafe557e1b7ba6fb45484a0345d2499b52f274a4e4efe17b"
+  },
+  {
+    "file": "spout.gif",
+    "sha256": "157856611edb2430e0b0f30a6a00f319c139e90fea89787240af67967956c88e"
+  },
+  {
+    "file": "working.gif",
+    "sha256": "1506ebd456d3095ff848dfa03a3341420791faa0b2ff4b50dbcf6a5ffa0ead38"
+  },
+  {
+    "file": "yawn.gif",
+    "sha256": "8147af69d28206b9265bfc3dd2c70b5437bd56b14923135f51a257b7029d4eae"
+  }
+]

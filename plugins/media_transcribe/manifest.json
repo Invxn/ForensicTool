@@ -1,0 +1,167 @@
+{
+  "id": "media_transcribe",
+  "name": "OCR 与语音转写",
+  "version": "1.4.0",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "description": "对案件清单中的截图、扫描件和录音生成带页码或时间戳的可检索文字，规则抽取手机号、邮箱、域名、账号并登记为有来源线索。引擎缺失时如实告知，不伪造识别结果。",
+  "capabilities": [
+    "case.read",
+    "case.export",
+    "audit.append",
+    "clue.append",
+    "process.local"
+  ],
+  "settings": [
+    {
+      "id": "ocr_cmd",
+      "label": "OCR 命令（tesseract 路径，留空自动探测）",
+      "default": "tesseract"
+    },
+    {
+      "id": "ocr_lang",
+      "label": "OCR 语言（如 chi_sim+eng）",
+      "default": "chi_sim+eng"
+    },
+    {
+      "id": "asr_cmd",
+      "label": "语音转写命令（留空使用本地Whisper tiny）",
+      "default": ""
+    },
+    {
+      "id": "asr_model",
+      "label": "语音模型（whisper --model）",
+      "default": "base"
+    },
+    {
+      "id": "max_mb",
+      "label": "单个文件处理上限（MB）",
+      "default": "20"
+    }
+  ],
+  "actions": [
+    {
+      "id": "engine_status",
+      "label": "检查本地引擎与模型",
+      "agent": {
+        "description": "检查本地引擎与模型。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "list_media",
+      "label": "列出可转写的媒体文件",
+      "agent": {
+        "description": "列出可转写的媒体文件。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "transcribe",
+      "label": "转写所选文件（OCR/ASR）",
+      "agent": {
+        "description": "转写所选文件（OCR/ASR）。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 50
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "inodes"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "import_transcript",
+      "label": "导入已有转写文本",
+      "agent": {
+        "description": "导入已有转写文本。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "locator": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "text"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "extract_clues",
+      "label": "从转写文本抽取并登记线索",
+      "agent": {
+        "description": "从转写文本抽取并登记线索。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "index",
+      "label": "生成可检索文字索引",
+      "agent": {
+        "description": "生成可检索文字索引。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "history",
+      "label": "查看转写记录",
+      "agent": {
+        "description": "查看转写记录。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    }
+  ],
+  "min_host_version": "2.4.0"
+}

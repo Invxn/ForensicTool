@@ -1,0 +1,96 @@
+{
+  "name": "codex-deepseek-pet",
+  "version": "2.0.4",
+  "description": "蓝色大肥鱼桌宠 · DeepSeek-Pet",
+  "main": "apps/desktop/src/main/main.cjs",
+  "author": "YunYueSama",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "check": "node scripts/check.cjs",
+    "icon": "node scripts/build-icon.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:electron": "node scripts/smoke-electron.cjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable",
+    "assets:build": "node packages/asset-pipeline/redraw.cjs && node scripts/build-motion-flow.cjs && node packages/asset-pipeline/build.cjs && node packages/codex-exporter/build.cjs && node scripts/build-showcase.cjs",
+    "assets:flow": "node scripts/build-motion-flow.cjs",
+    "assets:fonts": "node scripts/build-fonts.cjs",
+    "test:integration": "node scripts/integration.cjs"
+  },
+  "build": {
+    "appId": "com.yunyuesama.codexpet",
+    "productName": "蓝色大肥鱼桌宠",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "artifacts",
+      "buildResources": "build"
+    },
+    "files": [
+      "apps/desktop/src/**/*",
+      "packages/core/**/*",
+      "packages/win32-host/**/*",
+      "assets/whale/v4/**/*",
+      "assets/whale/pose-alignment.js",
+      "assets/whale/portrait.png",
+      "assets/fonts/**/*",
+      "build/icon.png",
+      "codex-deepseek-pet/**/*",
+      "package.json",
+      "LICENSE",
+      "ASSET_LICENSE.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "DeepSeek-Pet-V2.0.4-Setup.${ext}",
+      "executableName": "DeepSeek-Pet"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "蓝色大肥鱼桌宠"
+    },
+    "portable": {
+      "artifactName": "DeepSeek-Pet-V2.0.4.exe"
+    },
+    "asarUnpack": [
+      "packages/win32-host/foreground.ps1",
+      "packages/win32-host/window-probe.cs"
+    ]
+  },
+  "devDependencies": {
+    "@fontsource/noto-serif-sc": "^5.3.0",
+    "electron": "43.1.0",
+    "electron-builder": "26.6.0",
+    "png-to-ico": "3.0.2",
+    "pngjs": "^7.0.0",
+    "sharp": "^0.35.4"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

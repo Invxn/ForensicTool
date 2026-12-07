@@ -1,0 +1,3 @@
+Weights and tokenizer: https://huggingface.co/Systran/faster-whisper-tiny
+Original Whisper model: https://github.com/openai/whisper
+CTranslate2 conversion by SYSTRAN; retain upstream MIT license and original author attribution.

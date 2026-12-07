@@ -1,0 +1,34 @@
+{
+  "id": "case_summary",
+  "name": "案件摘要示例",
+  "version": "1.0.0",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "description": "插件开发最小示例：读取当前案件登记摘要与文件索引，不重算原镜像哈希。",
+  "capabilities": [
+    "case.read",
+    "audit.append"
+  ],
+  "settings": [
+    {
+      "id": "label",
+      "label": "显示备注",
+      "default": "案件摘要"
+    }
+  ],
+  "actions": [
+    {
+      "id": "inspect_case",
+      "label": "查看当前案件摘要",
+      "agent": {
+        "description": "读取本案已登记镜像摘要与索引概况，不重新计算镜像。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "mutates": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "ai_assistant",
+  "name": "AI 案件助手",
+  "version": "2.0.1",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "description": "核心AI工作台：独立模型与权限配置、可编辑提示词、带来源问答、软件与插件代理、联网搜索及教学助手。",
+  "capabilities": [
+    "model.network",
+    "case.read",
+    "case.export",
+    "audit.append",
+    "report.write",
+    "mcp.scoped",
+    "software.control",
+    "plugin.control",
+    "teaching.local"
+  ],
+  "actions": [
+    {
+      "id": "engine_status",
+      "label": "自检（离线）"
+    },
+    {
+      "id": "test_connection",
+      "label": "测试模型连接"
+    },
+    {
+      "id": "list_sources",
+      "label": "查看分析文档候选"
+    },
+    {
+      "id": "prepare_context",
+      "label": "整理并预览分析资料（离线）"
+    },
+    {
+      "id": "evidence_qa",
+      "label": "证据问答（带来源）",
+      "consent": true,
+      "prompt": true
+    },
+    {
+      "id": "report_draft",
+      "label": "模型辅助报告",
+      "consent": true
+    },
+    {
+      "id": "agent_analyze",
+      "label": "MCP 代理分析",
+      "consent": true,
+      "prompt": true
+    },
+    {
+      "id": "qa_history",
+      "label": "查看问答历史"
+    },
+    {
+      "id": "tutor",
+      "label": "教学助手",
+      "consent": true,
+      "prompt": true
+    },
+    {
+      "id": "learning_status",
+      "label": "课程与学习进度"
+    },
+    {
+      "id": "web_search",
+      "label": "联网检索",
+      "consent": true,
+      "prompt": true
+    }
+  ],
+  "settings": [
+    {
+      "id": "base_url",
+      "label": "模型 API 根地址（默认DeepSeek）",
+      "default": "https://api.deepseek.com"
+    },
+    {
+      "id": "model",
+      "label": "模型名称",
+      "default": "deepseek-flash"
+    },
+    {
+      "id": "thinking_mode",
+      "label": "深度思考 enabled / disabled",
+      "default": "disabled"
+    },
+    {
+      "id": "api_key",
+      "label": "API 密钥（加密保存，留空保留原值）",
+      "secret": true
+    }
+  ],
+  "min_host_version": "2.6.0"
+}

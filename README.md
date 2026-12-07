@@ -29,7 +29,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 
 后续可双击 `start.bat` 或 `start.vbs` 启动。源码分发与免安装 EXE 不同，不能只下载一个 Python 文件运行。
 
-本仓库保留镜像读取器、模型与各自许可。Whisper 权重可用 `tools/restore_whisper_weights.py` 校验或恢复；离线依赖安装可使用 `setup.ps1 -WithMediaInference -Wheelhouse <目录>`。
+本仓库保留镜像读取器、音频筛查权重、Whisper 模型配置及各自许可。首次执行“一键准备并启动.cmd”时，安装脚本会从公开来源下载约 75.5 MB 的 Whisper tiny 权重，并按随附 SHA-256 校验；权重不写入 Git 提交。也可用 `tools/restore_whisper_weights.py --from-file <本地权重文件>` 离线恢复。配置完成后，语音转写在本地运行。Python 离线依赖安装可使用 `setup.ps1 -WithMediaInference -Wheelhouse <目录>`；运行前请先用上述恢复命令备好权重。
 
 首次启动创建新的本机账户和空白案件列表。原始镜像应放在案件库之外。AI 初始无密钥，可在插件中心打开 AI 设置，输入自己的模型服务、密钥与权限。远程模型与联网检索需要网络。
 

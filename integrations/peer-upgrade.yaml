@@ -1,0 +1,9 @@
+services:
+  peer0.org1.example.com:
+    image: ghcr.io/hyperledger/fabric-peer:2.5.16
+    environment:
+      - CORE_CHAINCODE_PULL=false
+  peer0.org2.example.com:
+    image: ghcr.io/hyperledger/fabric-peer:2.5.16
+    environment:
+      - CORE_CHAINCODE_PULL=false

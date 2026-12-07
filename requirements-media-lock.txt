@@ -1,0 +1,13 @@
+# coding: utf-8
+# Optional CPU audio inference dependencies. See README.
+torch==2.15.0+cpu
+
+faster-whisper==1.2.1
+ctranslate2==4.9.2
+av==16.0.1
+
+huggingface-hub==2.6.0
+
+hf-xet==1.8.0
+
+tokenizers==0.23.3

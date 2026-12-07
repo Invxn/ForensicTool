@@ -1,0 +1,29 @@
+{
+  "version": "2.17.1",
+  "scope": "public source snapshot",
+  "regression": {
+    "tests": 117,
+    "passed": true,
+    "seconds": 147.512,
+    "scope": "core, plugins, permissions, MCP, report, image adapters; isolated synthetic cases"
+  },
+  "local_components": {
+    "checks": 23,
+    "passed": true,
+    "pypdf": "validation used separately provided 6.21.4; installed by setup.ps1 for source users",
+    "scope": "prepared environment; setup restores the Whisper weight before full checks"
+  },
+  "models": {
+    "whisper_manifest_sha256_matches": true,
+    "whisper_local_cpu_load": true,
+    "whisper_distribution": "download_and_verify_on_setup"
+  },
+  "privacy": {
+    "runtime_data_included": false,
+    "personal_course_documents_included": false,
+    "known_owner_identifiers_matches": 0,
+    "known_credentials_matches": 0,
+    "git_history": "new anonymous snapshot"
+  },
+  "model_protocol_tests": "simulated model responses with actual MCP/TSK execution"
+}

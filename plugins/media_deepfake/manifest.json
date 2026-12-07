@@ -1,0 +1,187 @@
+{
+  "id": "media_deepfake",
+  "name": "音视频鉴伪筛查",
+  "version": "1.4.0",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "description": "调用本机模型对音频进行初步筛查，保留来源与检测范围，结果需人工核对。视频检测需要额外引擎，未配置时明确显示未执行。",
+  "capabilities": [
+    "case.read",
+    "audit.append",
+    "clue.write",
+    "report.write",
+    "case.export",
+    "process.local"
+  ],
+  "settings": [
+    {
+      "id": "detector_cmd",
+      "label": "语音推理命令（留空则自动查找副本 tools/engine/rawdetect.py）",
+      "default": ""
+    },
+    {
+      "id": "model",
+      "label": "语音模型权重（默认同域微调；泛化能力需另行验证）",
+      "default": "finetuned_for_rerecorded"
+    },
+    {
+      "id": "threshold",
+      "label": "疑似伪造阈值（0-1；微调权重建议0.5，跨域权重0.9，基础权重0.3）",
+      "default": "0.5"
+    },
+    {
+      "id": "video_detector_cmd",
+      "label": "视频推理命令（可选，用户自行安装后填写）",
+      "default": ""
+    },
+    {
+      "id": "max_mb",
+      "label": "单个音频文件大小上限（MB）",
+      "default": "50"
+    }
+  ],
+  "actions": [
+    {
+      "id": "engine_status",
+      "label": "检查本地引擎与模型",
+      "agent": {
+        "description": "检查本地引擎与模型。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "list_media",
+      "label": "列出案件中的音视频文件",
+      "agent": {
+        "description": "列出案件中的音视频文件。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "detect",
+      "label": "音视频筛查",
+      "agent": {
+        "description": "鉴伪筛查（语音真检测，视频预留接口）。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 50
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "inodes"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "import_verdict",
+      "label": "导入外部工具的鉴伪结论",
+      "agent": {
+        "description": "导入外部工具的鉴伪结论。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string"
+            },
+            "tool": {
+              "type": "string"
+            },
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "verdict"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "review",
+      "label": "登记人工复核结论",
+      "agent": {
+        "description": "登记人工复核结论。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "verdict"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "history",
+      "label": "查看鉴伪记录",
+      "agent": {
+        "description": "查看鉴伪记录。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "report",
+      "label": "生成鉴伪筛查报告",
+      "agent": {
+        "description": "生成鉴伪筛查报告。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": true
+      }
+    }
+  ],
+  "min_host_version": "2.4.0"
+}

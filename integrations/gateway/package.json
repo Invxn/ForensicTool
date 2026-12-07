@@ -1,0 +1,1 @@
+{"private":true,"dependencies":{"@hyperledger/fabric-gateway":"^1.7.0","@grpc/grpc-js":"^1.13.0"}}

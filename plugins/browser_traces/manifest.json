@@ -1,0 +1,152 @@
+{
+  "id": "browser_traces",
+  "name": "浏览器痕迹分析",
+  "version": "1.2.2",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "description": "解析用户导出的浏览器历史、下载记录（SQLite/CSV/JSON），按访问时间排序，规则标注诈骗/可疑域名并登记为有来源线索。域名命中仅为风险提示，不自动认定诈骗或犯罪。",
+  "capabilities": [
+    "case.read",
+    "case.export",
+    "audit.append",
+    "clue.append",
+    "process.local"
+  ],
+  "settings": [
+    {
+      "id": "suspicious_keywords",
+      "label": "可疑域名关键词（英文逗号分隔）",
+      "default": "verify,login,secure,account,pay,update,claim,bonus,phish"
+    },
+    {
+      "id": "suspicious_tlds",
+      "label": "高风险顶级域（英文逗号分隔）",
+      "default": "tk,ml,ga,cf,gq,xyz,top,zip"
+    },
+    {
+      "id": "max_rows",
+      "label": "单次最多解析记录数",
+      "default": "5000"
+    }
+  ],
+  "actions": [
+    {
+      "id": "list_sources",
+      "label": "列出可解析的浏览器导出文件",
+      "agent": {
+        "description": "列出可解析的浏览器导出文件。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "analyze",
+      "label": "解析历史与下载记录",
+      "agent": {
+        "description": "解析历史与下载记录。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "inodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 50
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "inodes"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "mark_domain",
+      "label": "人工确认并登记指定域名线索",
+      "agent": {
+        "description": "人工确认并登记指定域名线索。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            },
+            "locator": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "domain",
+            "source"
+          ]
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "report",
+      "label": "生成痕迹分析报告",
+      "agent": {
+        "description": "生成痕迹分析报告。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "history",
+      "label": "查看解析记录",
+      "agent": {
+        "description": "查看解析记录。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "risk": {
+              "type": "string",
+              "enum": [
+                "",
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    }
+  ],
+  "min_host_version": "2.4.0"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "git_snapshot",
+  "name": "Git 签名与存证桥接",
+  "version": "1.2.0",
+  "api_version": 1,
+  "entry": "plugin.py",
+  "description": "本机签名快照、历史与签名核验；导出区块链交接摘要，不自动推送仓库或上链。",
+  "capabilities": [
+    "case.read",
+    "git.local",
+    "audit.append",
+    "handoff.write"
+  ],
+  "actions": [
+    {
+      "id": "create_snapshot",
+      "label": "创建签名快照",
+      "agent": {
+        "description": "创建签名快照。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": true
+      }
+    },
+    {
+      "id": "history",
+      "label": "查看版本历史",
+      "agent": {
+        "description": "查看版本历史。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "verify_latest",
+      "label": "核验最新签名与清单",
+      "agent": {
+        "description": "核验最新签名与清单。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": false
+      }
+    },
+    {
+      "id": "anchor_payload",
+      "label": "导出区块链交接文件",
+      "agent": {
+        "description": "导出区块链交接文件。通过当前账户与案件执行，返回结构化结果。",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "required": []
+        },
+        "mutates": true
+      }
+    }
+  ],
+  "settings": [],
+  "min_host_version": "2.4.0"
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "file": "actions-256.webp",
+    "size": 282876,
+    "sha256": "330782b1a5928045eaf61062bd0d97bd0f6c3f069083f881f88da873be1f8db9"
+  },
+  {
+    "file": "apps_desktop_src_renderer_app.js",
+    "size": 6667,
+    "sha256": "854cb5d57e416ee8d0d2385cf6bbe1138b6ed444db6dbffe3641b991b68059b8"
+  },
+  {
+    "file": "assets_whale_manifest.json",
+    "size": 322,
+    "sha256": "902bb1a74044b3dc6c65abb9b7a6e415d932eae9e9502ce3ef4eba11e6fa5495"
+  },
+  {
+    "file": "ASSET_LICENSE.md",
+    "size": 2524,
+    "sha256": "6ec5e61796b95f10eec94d46ec48c287a708fabdd494241f0d1d6cc64864625c"
+  },
+  {
+    "file": "ATTRIBUTION.md",
+    "size": 889,
+    "sha256": "10ae3d45bc392c1006b0aeb579efce4e3ac8ce86d3bcc589fdea6b18fb054a1a"
+  },
+  {
+    "file": "dense-idle-256.webp",
+    "size": 357984,
+    "sha256": "1526a5c289406f3ca5c108f5bcb6a877dcbb54c3f398a10e0ccb3fef592d2a3f"
+  },
+  {
+    "file": "dense-wave-256.webp",
+    "size": 804398,
+    "sha256": "58c8733a2cbb3d87f8b30f0e650939f19be52ad49c97390ddc4bb9891e5ca27d"
+  },
+  {
+    "file": "expressions-256.webp",
+    "size": 330808,
+    "sha256": "beaec778ef7c0281298e4f78ab9750896f798154980919c7224fe73116b75ff1"
+  },
+  {
+    "file": "idle-front-256.webp",
+    "size": 88832,
+    "sha256": "3f7e04bcc0f87a44160ab0624ceebde276bdcc8cadf90ff8853dd899153a8d78"
+  },
+  {
+    "file": "inbetween-jump-256.webp",
+    "size": 983770,
+    "sha256": "32661372025daefee764753f8e64aa2b438c2a82ef8792cb001583221f51fa87"
+  },
+  {
+    "file": "inbetween-sleep-256.webp",
+    "size": 695684,
+    "sha256": "3627206fb126e6fd27e86cd385a0653cf65d43af67a8ee280e346b3dda3734c1"
+  },
+  {
+    "file": "inbetween-walk-256.webp",
+    "size": 1262586,
+    "sha256": "e954a5e0c6a2323b4034ddcb76ec0879dab2cfdc6a0931415fa8cefcdd200b48"
+  },
+  {
+    "file": "LICENSE",
+    "size": 2469,
+    "sha256": "a8191ae2c7517f8cb2326d37cd62f84cfd9c2e18cefe113077897c642dc7912b"
+  },
+  {
+    "file": "manifest.v4.json",
+    "size": 17519,
+    "sha256": "87ab6fa7ac53d024c4f7023164c418a87e83befae380216c6f4dfdec972888f5"
+  },
+  {
+    "file": "package.json",
+    "size": 2686,
+    "sha256": "f83dd9366725a5dcefb2b728344e926d00fc38920535bc006ec38b7f63054d3a"
+  },
+  {
+    "file": "packages_asset-pipeline_build.cjs",
+    "size": 4349,
+    "sha256": "08cbff487007152781cc1d1d6aff1b9d6ef1914c6777a4b30db0945330c1bce1"
+  },
+  {
+    "file": "packages_codex-exporter_build.cjs",
+    "size": 1639,
+    "sha256": "c2915f60b306cf882175e849a79bcdd24a2491c9f3d9f72e2da48518a08e91d4"
+  },
+  {
+    "file": "pet.json",
+    "size": 213,
+    "sha256": "9b91270d477ead06026fb387b947d13fb238dcc5ab58cf349902599d730b7f43"
+  },
+  {
+    "file": "README.md",
+    "size": 6296,
+    "sha256": "54f8a6d51150e5f7e8ebd8048efa9b1e297200f75433890f30ad144d4498b337"
+  },
+  {
+    "file": "spritesheet.webp",
+    "size": 1257618,
+    "sha256": "235bbc1efc91e2a88bfbe7f1f371ad5adc00249d4f217db6686c92d068edf20c"
+  },
+  {
+    "file": "story-hum-256.webp",
+    "size": 1330122,
+    "sha256": "b8c09d59c12788338d50e0937573cad06f830f94b422d45123dd98d89222c362"
+  },
+  {
+    "file": "story-tail-256.webp",
+    "size": 763208,
+    "sha256": "ba104b111c7c0c9df157b975cb58fc0b5fb0c9175641914a40116cdd83441802"
+  },
+  {
+    "file": "work-feedback-256.webp",
+    "size": 603398,
+    "sha256": "dd9da3267c66b3bb0925aa626ccb70de150688154c3389078b88361a8955463a"
+  },
+  {
+    "file": "work-think-256.webp",
+    "size": 362846,
+    "sha256": "3127d1263a1f87fdfd72f2cd596bb23f0f6f696b52c9e7d6f20968dcb479fe59"
+  }
+]
